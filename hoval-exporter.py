@@ -63,7 +63,7 @@ BROADCAST_ADDR = 0x0FFF  # device_type=0x0F, device_id=0xFF
 MULTIFRAME_START = 0x1F400FFF  # Start frame: [flags][seq][op][fg][fn][dp_hi][dp_lo][data_0]
 MULTIFRAME_CONT  = 0x1E800FFF  # Continuation:  [seq][data_1][data_2][data_3][crc_hi][crc_lo]
 
-VERSION = "2.1.4"
+VERSION = "2.1.5"
 
 
 # ---------------------------------------------------------------------------
@@ -145,7 +145,7 @@ DEFAULT_DATAPOINTS = [
     DatapointDef("comfort_dhw_setpoint", 2,  0,  5051, "S16", 1, "celsius", "Comfort hot water setpoint"),
     DatapointDef("eco_dhw_setpoint",     2,  0,  5086, "U8",  0, "celsius", "Eco hot water setpoint"),
     DatapointDef("flow_temp_hp",        10,  1,     7, "S16", 1, "celsius", "Flow temperature heat producer"),
-    DatapointDef("flow_setpoint_hp",    10,  1,  1007, "S16", 0, "celsius", "Flow setpoint heat producer"),
+    DatapointDef("flow_setpoint_hp",    10,  1,  1007, "S16", 1, "celsius", "Flow setpoint heat producer (decimal 1 on CAN; the xlsx lists 0)"),
     DatapointDef("operating_status_hp", 10,  1, 20051, "U8",  0, "status",  "Heat producer operating status"),
     DatapointDef("hp_detail_status",    10,  1,  2053, "U8",  0, "status",  "Heat producer detail status (0=off,1=heating,2=active-cool,3=blocked,4=DHW,5=frost-prot,6=temp-low,7=flow-high,8=defrost,9=passive-cool)"),
     DatapointDef("condenser_temp",      10,  1, 21028, "S16", 1, "celsius", "Condenser temperature"),

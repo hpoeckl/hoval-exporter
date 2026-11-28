@@ -239,7 +239,7 @@ U32 value = [data_0, data_1, data_2, data_3] big-endian
 | `hoval_flow_setpoint_const_hc1`      | 1   | 0   | 7036  | S16  | 1   | °C   | Flow setpoint constant mode HC1   |
 | `hoval_comfort_dhw_setpoint`         | 2   | 0   | 5051  | S16  | 1   | °C   | Comfort hot water setpoint        |
 | `hoval_eco_dhw_setpoint`             | 2   | 0   | 5086  | U8   | 0   | °C   | Eco hot water setpoint            |
-| `hoval_flow_setpoint_hp`             | 10  | 1   | 1007  | S16  | 0   | °C   | Flow setpoint heat producer       |
+| `hoval_flow_setpoint_hp`             | 10  | 1   | 1007  | S16  | 1   | °C   | Flow setpoint heat producer       |
 | `hoval_fa_flow_setpoint`             | 60  | 254 | 16    | S16  | 1   | °C   | Function automation flow setpoint |
 | `hoval_fa_heating_setpoint`          | 60  | 254 | 22    | S16  | 1   | °C   | FA heating setpoint to WEZ        |
 | `hoval_fa_cooling_setpoint`          | 60  | 254 | 12    | S16  | 1   | °C   | Setpoint for cooling mode         |
@@ -457,6 +457,9 @@ The authoritative datapoint reference is the
 [official Hoval TTE-GW-Modbus-datapoints.xlsx](https://www.hoval.com/medias/TTE-GW-Modbus-datapoints.xlsx?context=bWFzdGVyfHJvb3R8MTUxMzMxOTd8YXBwbGljYXRpb24vdm5kLm9wZW54bWxmb3JtYXRzLW9mZmljZWRvY3VtZW50LnNwcmVhZHNoZWV0bWwuc2hlZXR8YUdZM0wyZ3daaTh4TURJME5qY3dNVEkxTWpZek9DOVVWRVV0UjFjdFRXOWtZblZ6TFdSaGRHRndiMmx1ZEhNdWVHeHplQXxmNTI4OWRhZjk4YjU2ZGY1N2VlZGY4NmYzODQ3ZDA3MTdmOTNmZmQwOTA2OGU1ZmI3NGVmYmNkYmZkNDQ3Yjc4&attachment=true)
 (filter the "English" sheet for UnitName=WEZ, UnitId=1).
 Types and decimal places in `DEFAULT_DATAPOINTS` are verified against this xlsx (V2-11-12).
+Exception: `flow_setpoint_hp` (fg10/fn1/dp1007) is listed with decimal 0 in the xlsx, but the
+CAN value is in 0.1 °C (raw 340 = 34.0 °C, matching `fa_wez_setpoint` and `heating_setpoint`), so
+the exporter uses decimal 1. Series recorded with v2.1.0–v2.1.4 are 10× too high.
 
 > **Note on dp_id ambiguity:** Some datapoint IDs map to different metrics
 > depending on the function group context. For example, dp 22 in `Automat`
